@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- The app's display name: launcher icon, Settings > Apps, task switcher, and the home screen's
+       toolbar title all read this one value, so renaming the app is a one-line change here. -->
+  <string name="app_name">SoftEther VPN Manager</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <include layout="@layout/view_stat_strip" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp" />
+  <include android:id="@+id/hub_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/manage_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="MANAGE" />
+  <include android:id="@+id/manage_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/sessions_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="SESSIONS" />
+  <include android:id="@+id/sessions_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/sessions_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="12dp" android:layout_marginBottom="4dp"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/users_header" style="@style/App.Text.Header"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:paddingLeft="4dp" android:text="USERS" />
+    <Button android:id="@+id/add_user_button" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+ Add user" />
+  </LinearLayout>
+  <include layout="@layout/view_search_bar" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/users_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/users_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</merge>

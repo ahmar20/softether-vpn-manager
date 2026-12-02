@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/name_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Name">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/name_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:text="My SoftEther server" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/host_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Host or IP address">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/host_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/port_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Admin port">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/port_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:text="5555" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/password_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Admin password" app:endIconMode="password_toggle">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/password_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <Button android:id="@+id/check_button" style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Check certificate" />
+  <LinearLayout android:id="@+id/cert_container" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:visibility="gone">
+  <TextView android:id="@+id/cert_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="SERVER CERTIFICATE" />
+  <include android:id="@+id/cert_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  </LinearLayout>
+  <Button android:id="@+id/trust_button" style="@style/Widget.Material3.Button"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:enabled="false" android:text="Trust and save" />
+</merge>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:fitsSystemWindows="true">
+
+  <androidx.appcompat.widget.Toolbar
+      android:id="@+id/toolbar"
+      android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+      android:background="@android:color/transparent" />
+
+  <com.google.android.material.progressindicator.LinearProgressIndicator
+      android:id="@+id/progress"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:indeterminate="true" android:visibility="invisible" />
+
+  <TextView
+      android:id="@+id/banner"
+      style="@style/App.Text.Subtitle"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginLeft="16dp" android:layout_marginTop="8dp" android:layout_marginRight="16dp"
+      android:background="@drawable/bg_banner" android:textColor="@color/error" android:textSize="14sp"
+      android:paddingLeft="14dp" android:paddingTop="10dp" android:paddingRight="14dp" android:paddingBottom="10dp"
+      android:visibility="gone" />
+
+  <FrameLayout
+      android:id="@+id/content_host"
+      android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipe"
+        android:layout_width="match_parent" android:layout_height="match_parent">
+      <ScrollView
+          android:layout_width="match_parent" android:layout_height="match_parent"
+          android:fillViewport="true">
+        <LinearLayout
+            android:id="@+id/body"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:clipToPadding="false"
+            android:paddingLeft="16dp" android:paddingTop="4dp" android:paddingRight="16dp" android:paddingBottom="96dp" />
+      </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <include android:id="@+id/skeleton" layout="@layout/view_skeleton"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_marginRight="20dp" android:layout_marginBottom="20dp"
+        android:src="@drawable/ic_add_fab" android:contentDescription="Add" android:visibility="gone" />
+  </FrameLayout>
+</LinearLayout>

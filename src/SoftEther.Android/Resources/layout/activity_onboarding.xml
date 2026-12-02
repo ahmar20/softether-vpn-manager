@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center_vertical" android:fitsSystemWindows="true"
+    android:paddingLeft="24dp" android:paddingRight="24dp">
+
+  <LinearLayout android:id="@+id/onboarding_content"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:gravity="center_horizontal">
+    <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginBottom="24dp"
+        android:src="@drawable/ic_server" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/onboarding_title" style="@style/App.Text.Headline"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" />
+    <TextView android:id="@+id/onboarding_text" style="@style/App.Text.Subtitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp" android:layout_marginTop="12dp" android:layout_marginRight="8dp"
+        android:gravity="center" android:textSize="16sp" />
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="32dp" android:orientation="horizontal" android:gravity="center">
+    <View android:id="@+id/dot_0" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:background="@drawable/bg_dot" />
+    <View android:id="@+id/dot_1" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:background="@drawable/bg_dot" />
+    <View android:id="@+id/dot_2" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginLeft="4dp" android:layout_marginRight="4dp" android:background="@drawable/bg_dot" />
+  </LinearLayout>
+
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="24dp" android:orientation="horizontal" android:gravity="center_vertical">
+    <Button android:id="@+id/skip_button" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Skip" />
+    <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+    <Button android:id="@+id/next_button" style="@style/Widget.Material3.Button"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Next" />
+  </LinearLayout>
+</LinearLayout>

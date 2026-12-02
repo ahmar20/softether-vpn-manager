@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up to 3 small stat tiles (value + label) in a single card, shown above a screen's list when real
+     aggregate numbers already exist in its view model. UiKit.SetStats fills/hides tiles. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+  <LinearLayout android:id="@+id/stat_strip"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:background="@drawable/bg_stat_strip"
+      android:paddingTop="14dp" android:paddingBottom="14dp">
+
+    <LinearLayout android:id="@+id/stat1" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+      <TextView android:id="@+id/stat1_value" style="@style/App.Text.Headline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="20sp" />
+      <TextView android:id="@+id/stat1_label" style="@style/App.Text.Subtitle"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <View android:id="@+id/stat_div1" android:layout_width="1dp" android:layout_height="match_parent"
+        android:background="@color/stroke" />
+
+    <LinearLayout android:id="@+id/stat2" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+      <TextView android:id="@+id/stat2_value" style="@style/App.Text.Headline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="20sp" />
+      <TextView android:id="@+id/stat2_label" style="@style/App.Text.Subtitle"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <View android:id="@+id/stat_div2" android:layout_width="1dp" android:layout_height="match_parent"
+        android:background="@color/stroke" />
+
+    <LinearLayout android:id="@+id/stat3" android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+      <TextView android:id="@+id/stat3_value" style="@style/App.Text.Headline"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="20sp" />
+      <TextView android:id="@+id/stat3_label" style="@style/App.Text.Subtitle"
+          android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" />
+    </LinearLayout>
+  </LinearLayout>
+</merge>

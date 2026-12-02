@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A quiet metadata tag, not a filter/action chip: flat (no stroke, no elevation, no ripple), small text,
+     background a shade off the card so it reads as a label rather than something tappable. -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/chip"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:clickable="false" android:checkable="false" android:focusable="false"
+    android:textSize="12sp" android:textColor="@color/text_secondary"
+    app:chipBackgroundColor="@color/bg" app:chipStrokeWidth="0dp" app:chipMinHeight="26dp"
+    app:chipStartPadding="8dp" app:chipEndPadding="8dp" app:ensureMinTouchTargetSize="false"
+    app:rippleColor="@android:color/transparent" />

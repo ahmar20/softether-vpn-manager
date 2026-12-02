@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+
+# Android signing material - never commit a keystore or its passwords
+*.keystore
+*.jks
+*.pfx
+local.properties
+
+# Packaged builds - built from source via the steps in README.md, not tracked here
+*.apk
+*.aab
+*.zip
+
+# OS-generated files
+.DS_Store
+Thumbs.db

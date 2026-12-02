@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingLeft="24dp" android:paddingTop="8dp" android:paddingRight="24dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <LinearLayout android:id="@+id/form_root"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+    <TextView android:id="@+id/form_error"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/error" android:textSize="13sp" android:visibility="gone" />
+  </LinearLayout>
+</ScrollView>

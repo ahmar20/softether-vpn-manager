@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="bg">#F2F4F8</color>
+  <color name="card">#FFFFFF</color>
+  <color name="stroke">#DDE2EA</color>
+  <color name="text_primary">#14202E</color>
+  <color name="text_secondary">#5B6878</color>
+  <color name="primary">#0D3B66</color>
+  <color name="on_primary">#FFFFFF</color>
+  <color name="error">#B3261E</color>
+  <color name="error_container">#FDECEA</color>
+  <color name="skeleton">#D7DDE6</color>
+  <color name="online">#2E7D32</color>
+  <color name="icon_tint">#44505F</color>
+  <color name="ic_launcher_background">#0D3B66</color>
+</resources>

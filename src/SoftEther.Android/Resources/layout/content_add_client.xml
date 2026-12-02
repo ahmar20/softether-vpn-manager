@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <TextView android:id="@+id/intro_text" style="@style/App.Text.Subtitle"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:text="A VPN Client exposes a separate management port (default 9931) with its own admin password - this is different from the VPN Server's admin password. There is no certificate here: this connection is always unencrypted, so only use it over a network you trust." />
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/name_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Name">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/name_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:text="My VPN Client" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/host_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Host or IP address">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/host_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/port_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Management port">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/port_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:text="9931" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <com.google.android.material.textfield.TextInputLayout android:id="@+id/password_layout"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+      android:hint="Management password" app:endIconMode="password_toggle">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/password_edit"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" />
+  </com.google.android.material.textfield.TextInputLayout>
+  <Button android:id="@+id/test_button" style="@style/Widget.Material3.Button.TonalButton"
+      android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="Test connection" />
+  <Button android:id="@+id/save_button" style="@style/Widget.Material3.Button"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:enabled="false" android:text="Save" />
+</merge>

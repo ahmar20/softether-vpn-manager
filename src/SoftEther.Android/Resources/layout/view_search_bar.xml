@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A plain filter box for a list/text that can get long. UiKit doesn't wire the TextChanged handler -
+     each screen owns its own filter predicate, so the screen attaches it itself. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+  <LinearLayout android:id="@+id/search_bar"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="horizontal" android:gravity="center_vertical"
+      android:background="@drawable/bg_stat_strip" android:paddingLeft="12dp" android:paddingRight="12dp"
+      android:layout_marginBottom="12dp">
+    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_search"
+        android:importantForAccessibility="no" />
+    <EditText android:id="@+id/search_input"
+        android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+        android:layout_marginLeft="8dp" android:background="@android:color/transparent"
+        android:hint="Search" android:maxLines="1" android:inputType="text"
+        android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="14sp"
+        android:imeOptions="actionDone" />
+  </LinearLayout>
+</merge>

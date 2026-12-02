@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same flat-outlined-card look as App.Card, as a plain drawable (view_stat_strip's root LinearLayout
+     already carries style="@style/App.Card" for the stroke/corner/elevation attrs that only apply via
+     MaterialCardView; this is the plain-View fallback background so it still reads as a card on a
+     LinearLayout). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+  <solid android:color="@color/card" />
+  <corners android:radius="16dp" />
+  <stroke android:width="1dp" android:color="@color/stroke" />
+</shape>

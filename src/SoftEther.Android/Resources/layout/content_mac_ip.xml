@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <com.google.android.material.button.MaterialButtonToggleGroup
+      android:id="@+id/table_toggle"
+      android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+      app:singleSelection="true" app:selectionRequired="true">
+    <Button android:id="@+id/tab_mac" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="MAC addresses" />
+    <Button android:id="@+id/tab_ip" style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="IP addresses" />
+  </com.google.android.material.button.MaterialButtonToggleGroup>
+  <include android:id="@+id/list_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/list_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</merge>

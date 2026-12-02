@@ -1,0 +1,58 @@
+# SoftEther VPN Manager (Android and Windows)
+
+A free, open-source Android and Windows app for managing [SoftEther VPN](https://www.softether.org/) servers and clients. It was built because the only official option is a desktop admin tool, and most SoftEther VPN servers/clients run headless on a router or a Linux box (this project started out managing one running on OpenWrt).
+
+The project is based on the .Net for Android, and Windows version will be based on WinUI 3 (which is currently under works). 
+
+> **Status: early and actively developed.** The feature list below is implemented, but not all of the features have been fully tested.
+> Expect rough edges. Bug reports and pull requests are very welcome.
+
+## What it does
+
+**VPN Server Management** (talks to your local SoftEther server's JSON-RPC admin API over default port 5555):
+- Add a server by host/port/admin password; pins the server's TLS certificate fingerprint.
+- Dashboard: server info, capabilities, listeners, TCP connections, OpenVPN/SSTP config (generate and share a client `.ovpn`), Dynamic DNS.
+- Per-hub management: online/offline, groups, access lists, trusted CAs, RADIUS, MAC/IP tables, SecureNAT, cascade links, hub logs, live sessions, and users (all 6 auth types + security policy as per SoftEther API Docs).
+
+**VPN Client Management** (talks to a SoftEther VPN *Client's* own admin protocol — a separate, undocumented, plaintext TCP protocol, not the server's API):
+- Saved connections ("accounts"): add/edit/delete, connect/disconnect, live status (cipher, traffic, uptime).
+- Virtual network adapters: create/delete/enable/disable.
+- Client-wide settings: remote management, keep-alive pinger, TunnelCrack protection.
+
+> **Security note:** the SoftEther VPN Client's management protocol has no encryption at all.
+> this is a limitation of SoftEther's own client protocol, not this app. Only point this app at a SoftEther VPN Client's management port over a network you trust (e.g. localhost or your own LAN), never over open internet.
+> There may be a possibility that this can be reached through reverse-proxy setup over the internet but this has not been tested.
+
+## Requirements
+
+- Android 8.0 (API 26) or later
+- A SoftEther VPN Server and/or VPN Client you have admin access to.
+
+## Building from source
+
+1. Install Visual Studio 2022 (17.8+) with the **.NET Multi-platform App UI development** workload, or
+   just the .NET SDK with the `dotnet workload install android` command.
+2. Clone the repo and open `Softether-VPN-App.slnx`.
+3. Set **SoftEther.Android** as the startup project and build/deploy to a device or emulator (API 26+).
+
+The solution has four projects:
+| Project | What it is |
+|---|---|
+| `SoftEther.Rpc` | RPC clients for both protocols (server JSON-RPC, client PACK/TCP) — no UI, no Android / Windows dependency |
+| `SoftEther.App.Core` | Shared storage and view models — also no UI, no Android / Windows dependency |
+| `src/SoftEther.Android` | The native Android app itself |
+| `SoftEtherManager.ConsoleTest` | A small console tool for poking at the RPC layer directly, without building the Android / Windows app |
+
+This split is deliberate: a native Windows app (WinUI 3) sharing `SoftEther.Rpc` and `SoftEther.App.Core` is planned next.
+
+## Installing without building
+
+Prebuilt APKs are attached to each [Release](../../releases) — download the `.apk`, and install it. These are not published to the Play Store yet.
+
+## Contributing
+
+Issues and pull requests are welcome — this is a hobby project so there's probably plenty left to do (see the Status note above). If you're verifying against SoftEther's own RPC behavior, the `SoftEther.Rpc` project's comments cite the exact source functions/structs each call was checked against.
+
+## License
+
+MIT - see [LICENSE](LICENSE).

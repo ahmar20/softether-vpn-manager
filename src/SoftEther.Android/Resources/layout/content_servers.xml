@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <LinearLayout
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="12dp" android:layout_marginBottom="4dp"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/servers_header" style="@style/App.Text.Header"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:paddingLeft="4dp" android:text="SAVED SERVERS" />
+    <Button android:id="@+id/add_server_button" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+ Add server" />
+  </LinearLayout>
+  <include android:id="@+id/servers_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/servers_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+
+  <View android:layout_width="match_parent" android:layout_height="1dp"
+      android:layout_marginTop="20dp" android:background="@color/stroke" />
+
+  <LinearLayout
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="4dp"
+      android:orientation="horizontal" android:gravity="center_vertical">
+    <TextView android:id="@+id/clients_header" style="@style/App.Text.Header"
+        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:paddingLeft="4dp" android:text="SAVED VPN CLIENTS" />
+    <Button android:id="@+id/add_client_button" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+ Add VPN Client" />
+  </LinearLayout>
+  <include android:id="@+id/clients_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/clients_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</merge>

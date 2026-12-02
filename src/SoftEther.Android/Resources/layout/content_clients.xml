@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <TextView android:id="@+id/clients_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="SAVED VPN CLIENTS" />
+  <include android:id="@+id/clients_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/clients_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+</merge>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="SoftEther.Rpc\SoftEther.Rpc.csproj" />
+  <Project Path="SoftEtherManager.ConsoleTest\SoftEtherManager.ConsoleTest.csproj" />
+  <Project Path="src\SoftEther.Android\SoftEther.Android.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="src\SoftEther.App.Core\SoftEther.App.Core.csproj" />
+</Solution>

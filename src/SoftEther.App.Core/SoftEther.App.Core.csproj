@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- UI-free logic shared by the native Android and Windows apps (and the MAUI reference app
+       until it is retired): saved-server storage, the cached RPC connection per server, and
+       the view models. No MAUI, Android or WinUI references allowed here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SoftEther.App.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ObservableObject only (hand-written properties, no source generators). -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <ProjectReference Include="..\..\SoftEther.Rpc\SoftEther.Rpc.csproj" />
+  </ItemGroup>
+
+</Project>

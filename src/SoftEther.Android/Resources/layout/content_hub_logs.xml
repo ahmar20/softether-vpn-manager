@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+  <TextView android:id="@+id/logging_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="LOGGING" />
+  <include android:id="@+id/logging_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <TextView android:id="@+id/files_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="LOG FILES" />
+  <include android:id="@+id/files_card" layout="@layout/view_card" android:layout_width="match_parent" android:layout_height="wrap_content" />
+  <include android:id="@+id/files_empty" layout="@layout/view_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+  <LinearLayout android:id="@+id/log_section" android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:orientation="vertical" android:visibility="gone">
+  <TextView android:id="@+id/log_header" style="@style/App.Text.Header"
+      android:layout_width="match_parent" android:layout_height="wrap_content"
+      android:layout_marginTop="20dp" android:layout_marginBottom="8dp" android:paddingLeft="4dp"
+      android:text="LOG CONTENT" />
+    <include layout="@layout/view_search_bar" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content">
+      <TextView android:id="@+id/log_text" style="@style/App.Text.Subtitle"
+          android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:fontFamily="monospace" android:textSize="12sp" android:textColor="@color/text_primary"
+          android:textIsSelectable="true" android:padding="16dp" />
+    </com.google.android.material.card.MaterialCardView>
+  </LinearLayout>
+</merge>

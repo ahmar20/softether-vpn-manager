@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- True black background; cards a hair lighter so they still read as cards. -->
+  <color name="bg">#000000</color>
+  <color name="card">#111418</color>
+  <color name="stroke">#262B33</color>
+  <color name="text_primary">#E8ECF2</color>
+  <color name="text_secondary">#9AA6B5</color>
+  <color name="primary">#7DB8F0</color>
+  <color name="on_primary">#00253F</color>
+  <color name="error">#F2B8B5</color>
+  <color name="error_container">#3A1512</color>
+  <color name="skeleton">#22272E</color>
+  <color name="online">#66BB6A</color>
+  <color name="icon_tint">#B6C1CF</color>
+</resources>
