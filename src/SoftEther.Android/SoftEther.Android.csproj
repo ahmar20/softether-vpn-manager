@@ -14,8 +14,8 @@
     <AssemblyName>SoftEther.Droid</AssemblyName>
     <ApplicationId>com.softether.manager</ApplicationId>
     <ApplicationTitle>SoftEther VPN Manager</ApplicationTitle>
-    <ApplicationVersion>20261202</ApplicationVersion>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>20261207</ApplicationVersion>
+    <ApplicationDisplayVersion>0.2.1</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
   </PropertyGroup>
 
