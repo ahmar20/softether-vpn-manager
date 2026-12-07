@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Cold-start splash background: solid brand color (same as @color/ic_launcher_background) with the
-     launcher icon's own foreground glyph centered on top, so the splash reads as the same mark the user
-     just tapped. See SplashActivity / Theme.Splash. -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-  <item android:drawable="@color/primary" />
-  <item android:drawable="@drawable/ic_launcher_foreground" android:gravity="center" android:width="160dp" android:height="160dp" />
-</layer-list>

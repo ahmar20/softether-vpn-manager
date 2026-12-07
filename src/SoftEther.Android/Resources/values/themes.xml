@@ -28,9 +28,17 @@
     <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
   </style>
 
-  <!-- Shown for an instant on cold start by SplashActivity, before the real AppTheme UI exists. -->
-  <style name="Theme.Splash" parent="Theme.Material3.DayNight.NoActionBar">
-    <item name="android:windowBackground">@drawable/splash_background</item>
+  <!-- Window theme for SplashActivity. Deliberately NOT a DayNight parent: nothing here may change with
+       the phone's light/dark mode. The window background is a single fixed color (the only kind the
+       Android 12+ system splash honors), so the system splash that shows first matches the app's own
+       splash layout (activity_splash.xml) that replaces it. -->
+  <style name="Theme.Splash" parent="Theme.Material3.Light.NoActionBar">
+    <item name="android:windowBackground">@color/ic_launcher_background</item>
+    <item name="android:colorBackground">@color/ic_launcher_background</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
   </style>
 
   <!-- Flat outlined card used for every section of every screen. -->

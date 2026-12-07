@@ -11,6 +11,7 @@
   <color name="error_container">#FDECEA</color>
   <color name="skeleton">#D7DDE6</color>
   <color name="online">#2E7D32</color>
+  <color name="connecting">#FFA000</color>
   <color name="icon_tint">#44505F</color>
   <color name="ic_launcher_background">#0D3B66</color>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
   <item android:id="@+id/menu_refresh" android:title="Refresh" app:showAsAction="never" />
+  <item android:id="@+id/menu_browse_vpngate" android:title="Browse VPN Gate" app:showAsAction="never" />
   <item android:id="@+id/menu_vlans" android:title="Network adapters" app:showAsAction="never" />
   <item android:id="@+id/menu_client_settings" android:title="VPN Client settings" app:showAsAction="never" />
   <item android:id="@+id/menu_forget_client" android:title="Forget this VPN Client" app:showAsAction="never" />
