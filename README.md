@@ -1,5 +1,17 @@
 # SoftEther VPN Manager (Android and Windows)
 
+[![Latest release](https://img.shields.io/github/v/release/ahmar20/softether-vpn-manager?label=release&color=brightgreen)](https://github.com/ahmar20/softether-vpn-manager/releases/latest)
+[![Downloads (total)](https://img.shields.io/github/downloads/ahmar20/softether-vpn-manager/total?label=downloads%20%28total%29)](https://github.com/ahmar20/softether-vpn-manager/releases)
+[![Downloads (latest)](https://img.shields.io/github/downloads/ahmar20/softether-vpn-manager/latest/total?label=downloads%20%28latest%29)](https://github.com/ahmar20/softether-vpn-manager/releases/latest)
+[![License](https://img.shields.io/github/license/ahmar20/softether-vpn-manager)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/ahmar20/softether-vpn-manager?style=flat)](https://github.com/ahmar20/softether-vpn-manager/stargazers)
+[![Forks](https://img.shields.io/github/forks/ahmar20/softether-vpn-manager?style=flat)](https://github.com/ahmar20/softether-vpn-manager/network/members)
+[![Open issues](https://img.shields.io/github/issues/ahmar20/softether-vpn-manager)](https://github.com/ahmar20/softether-vpn-manager/issues)
+[![Last commit](https://img.shields.io/github/last-commit/ahmar20/softether-vpn-manager)](https://github.com/ahmar20/softether-vpn-manager/commits)
+[![Top language](https://img.shields.io/github/languages/top/ahmar20/softether-vpn-manager)](#)
+![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET%20for%20Android-net10.0-512BD4?logo=dotnet&logoColor=white)
+
 A free, open-source Android and Windows app for managing [SoftEther VPN](https://www.softether.org/) servers and clients. It was built because the only official option is a desktop admin tool, and most SoftEther VPN servers/clients run headless on a router or a Linux box (this project started out managing one running on OpenWrt).
 
 The project is based on the .Net for Android, and Windows version will be based on WinUI 3 (which is currently under works). 
@@ -19,6 +31,7 @@ The project is based on the .Net for Android, and Windows version will be based 
 
 **VPN Client Management** (talks to a SoftEther VPN *Client's* own admin protocol — a separate, undocumented, plaintext TCP protocol, not the server's API):
 - Saved connections ("accounts"): add/edit/delete, connect/disconnect, live status (cipher, traffic, uptime).
+- Browse [VPN Gate](https://www.vpngate.net/)'s public server list and import one as a connection with one tap — no manual host/port/hub lookup needed.
 - Virtual network adapters: create/delete/enable/disable.
 - Client-wide settings: remote management, keep-alive pinger, TunnelCrack protection.
 
