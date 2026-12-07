@@ -41,11 +41,14 @@ internal static class UiKit
 
     // Adds a row (item_row.xml) to a card's list, with a hairline divider above it when it is not the first.
     // online: shows a small leading status dot when not null (green when true, muted when false) - for
-    // anything with a real connected/online state. monoSubtitle: renders the subtitle in monospace - for
-    // technical values (addresses, host:port, MAC/fingerprints) rather than prose. onLongClick: a secondary
-    // long-press action (e.g. a quick-actions menu) alongside the row's primary tap action.
+    // anything with a real connected/online state. pending: paints that same dot amber instead - for a
+    // transient in-progress state (e.g. a VPN connection still negotiating) rather than a settled
+    // on/off one; has no effect when online is null. monoSubtitle: renders the subtitle in monospace -
+    // for technical values (addresses, host:port, MAC/fingerprints) rather than prose. onLongClick: a
+    // secondary long-press action (e.g. a quick-actions menu) alongside the row's primary tap action.
     public static View AddRow(LinearLayout list, string title, string? subtitle = null, Action? onClick = null,
-        bool chevron = false, bool? online = null, bool monoSubtitle = false, bool monoTitle = false, Action? onLongClick = null)
+        bool chevron = false, bool? online = null, bool monoSubtitle = false, bool monoTitle = false,
+        Action? onLongClick = null, bool pending = false)
     {
         var c = list.Context!;
         var row = Inflater(c).Inflate(Resource.Layout.item_row, list, false)!;
@@ -67,7 +70,7 @@ internal static class UiKit
         {
             var dot = row.FindViewById<View>(Resource.Id.row_status)!;
             dot.Visibility = ViewStates.Visible;
-            var colorRes = online.Value ? Resource.Color.online : Resource.Color.text_secondary;
+            var colorRes = pending ? Resource.Color.connecting : online.Value ? Resource.Color.online : Resource.Color.text_secondary;
             dot.Background?.Mutate()!.SetTint(new Color(c.GetColor(colorRes)));
         }
 

@@ -22,6 +22,12 @@ public sealed class FormBuilder(Context context, LinearLayout root)
 
     public LinearLayout Root { get; } = root;
 
+    // Lets a button built mid-form (e.g. "Browse the VPN Gate list") close the dialog this form lives in,
+    // for a flow that continues on another screen instead of submitting this form - Dialogs.Form wires
+    // this to the dialog it creates, since FormBuilder itself has no reference to that dialog.
+    public event Action? CloseRequested;
+    public void RequestClose() => CloseRequested?.Invoke();
+
     public string Get(string key) => _readers[key]().Trim();
     public string GetRaw(string key) => _readers[key]();
     public bool GetBool(string key) => _readers[key]() == "true";
@@ -69,6 +75,18 @@ public sealed class FormBuilder(Context context, LinearLayout root)
         Root.AddView(v);
         _readers[key] = () => edit.Text ?? "";
         _views[key] = v;
+        return this;
+    }
+
+    // A plain action button with no stored value - for a shortcut into another screen/flow from the
+    // middle of a form (e.g. "Browse VPN Gate"), as opposed to Choice which picks one of a fixed set of
+    // options into a field. Reuses the same outlined-button layout as Choice for a consistent look.
+    public FormBuilder Button(string text, Action onClick)
+    {
+        var button = Inflate(Resource.Layout.form_choice).JavaCast<Button>();
+        button.Text = text;
+        button.Click += (_, _) => onClick();
+        Root.AddView(button);
         return this;
     }
 
@@ -152,6 +170,7 @@ public static class Dialogs
 
         var dialog = builder.Create();
         dialog.Show();
+        form.CloseRequested += () => dialog.Dismiss();
 
         // Replaced after Show() so a failed save keeps the dialog open instead of closing it.
         var ok = dialog.GetButton((int)DialogButtonType.Positive)!;

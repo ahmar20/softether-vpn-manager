@@ -33,7 +33,8 @@ public sealed class ClientAccountsActivity : ClientScreenActivity
 
     protected override void OnToolbarMenu(int id)
     {
-        if (id == Resource.Id.menu_vlans)
+        if (id == Resource.Id.menu_browse_vpngate) OpenVpnGateBrowser();
+        else if (id == Resource.Id.menu_vlans)
         {
             var intent = new Intent(this, typeof(ClientVLansActivity));
             intent.PutExtra(ExtraProfileId, Profile.Id.ToString());
@@ -72,9 +73,12 @@ public sealed class ClientAccountsActivity : ClientScreenActivity
             var a = item;
             // Tap opens the connection's live status (server, cipher, traffic); connecting/disconnecting
             // is its own switch so it never happens by accident on a tap meant to look at the connection.
-            var row = UiKit.AddRow(list, a.AccountName, null,
+            // LiveStatusText carries "Connecting…"/"Negotiating…"/"Authenticating…"/"Retrying…" while a
+            // just-started connect is in flight (see ClientAccountsViewModel's background status poll) -
+            // null the rest of the time, same as the row showing no subtitle today.
+            var row = UiKit.AddRow(list, a.AccountName, a.LiveStatusText,
                 onClick: () => ShowStatus(a.AccountName),
-                onLongClick: () => ShowActions(a), online: a.Connected);
+                onLongClick: () => ShowActions(a), online: a.Connected, pending: a.LiveStatusText is not null);
             UiKit.AddChips(row,
                 ($"{a.UserName}@{a.ServerName}", true),
                 ($"hub \"{a.HubName}\"", false),
@@ -154,8 +158,19 @@ public sealed class ClientAccountsActivity : ClientScreenActivity
         var reconnectSelected = detail switch { null => 0, { NumRetry: 0 } => 0, { NumRetry: -1 } => 2, _ => 1 };
 
         Dialogs.Form(this, existing is null ? "Add connection" : "Edit connection",
-            form => form
-                .Text("name", "Connection name", existing?.AccountName ?? "", enabled: existing is null)
+            form =>
+            {
+                form.Text("name", "Connection name", existing?.AccountName ?? "", enabled: existing is null);
+                if (existing is null) form.Button("Browse the VPN Gate list", () =>
+                {
+                    // The VPN Gate browser imports a chosen server automatically (see
+                    // VpnGateBrowserViewModel.ImportAsync) - there is nothing left for this "Add
+                    // connection" form to do afterward, so close it rather than leave it sitting
+                    // behind the browser with stale, unused fields.
+                    form.RequestClose();
+                    OpenVpnGateBrowser();
+                });
+                form
                 .Text("host", "VPN Server host", detail?.Hostname ?? existing?.ServerName ?? "", FieldKind.Uri)
                 .Text("port", "VPN Server port", (detail?.Port ?? existing?.Port ?? 443).ToString(), FieldKind.Number)
                 .Text("hub", "Virtual hub name", detail?.HubName ?? existing?.HubName ?? "")
@@ -178,7 +193,8 @@ public sealed class ClientAccountsActivity : ClientScreenActivity
                 .Text("proxyHost", "Proxy host", detail?.ProxyHost ?? "")
                 .Text("proxyPort", "Proxy port", (detail?.ProxyPort ?? 0).ToString(), FieldKind.Number)
                 .Text("proxyUser", "Proxy username", detail?.ProxyUsername ?? "")
-                .Text("proxyPass", "Proxy password", detail?.ProxyPassword ?? "", FieldKind.Password),
+                .Text("proxyPass", "Proxy password", detail?.ProxyPassword ?? "", FieldKind.Password);
+            },
             "Save",
             async form =>
             {
@@ -219,5 +235,15 @@ public sealed class ClientAccountsActivity : ClientScreenActivity
                 var ok = existing is null ? await Changed(_vm.CreateAsync(account)) : await Changed(_vm.UpdateAsync(account));
                 return ok ? null : _vm.Status;
             });
+    }
+
+    // Opens the VPN Gate public-server browser for this VPN Client. Shared by the toolbar menu entry
+    // and the "Add connection" form's neutral button, so browsing the list is reachable from wherever
+    // the user happens to be adding a connection from.
+    private void OpenVpnGateBrowser()
+    {
+        var intent = new Intent(this, typeof(VpnGateBrowserActivity));
+        intent.PutExtra(ExtraProfileId, Profile.Id.ToString());
+        StartChild(intent);
     }
 }
